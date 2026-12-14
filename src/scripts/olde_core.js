@@ -13,9 +13,9 @@ var OLDE_WHOLE = {
   "ezz": ["'Twas but a trifle"], "ezpz": ["As easy as a Sunday sermon"], "too ez": ["Too easy by half, forsooth"],
   "wp": ["Well fought", "Bravely done", "Nobly fought"],
   "gl": ["Fortune favour thee"], "glhf": ["Fortune favour thee, and make merry"], "gl hf": ["Fortune favour thee, and make merry"],
-  "hf": ["Make merry"], "lol": ["Ha!", "A jest most merry", "Hah, how droll"], "lmao": ["I laugh mine hindquarters off"],
-  "lmfao": ["I laugh mine hindquarters clean off"], "rofl": ["I roll about the floor in mirth"], "xd": ["Ha!"],
-  "kek": ["Heh, how droll"], "haha": ["Ha ha!"], "omg": ["By the gods!", "Gadzooks!", "Good heavens!"],
+  "hf": ["Make merry"], "lol": ["Ha!", "A jest most merry!", "Hah, how droll", "I chortle most heartily"], "lmao": ["I laugh mine hindquarters off", "I am undone with mirth, my very hindquarters fly from me", "Mine hindquarters have departed this mortal coil for laughter"],
+  "lmfao": ["I laugh mine hindquarters clean off, and they roll unto the next village", "By the gods, I laugh so that mine hindquarters take flight"], "rofl": ["I roll about the floor in mirth, as a hog in the mire", "I roll upon the flagstones in uncontrollable mirth"], "xd": ["Ha!"],
+  "kek": ["Heh, how droll", "I snicker like a goblin in the pantry"], "haha": ["Ha ha!", "Ho ho, a merry jape!"], "omg": ["By the gods!", "Gadzooks!", "Good heavens!"],
   "wtf": ["What devilry is this?!", "What sorcery is this?!", "Zounds, what foul trickery?!"],
   "wth": ["What devilry is this?"], "bruh": ["Good sir...", "Brother, prithee..."], "bro": ["Brother"],
   "ty": ["Gramercy!", "Many thanks!", "Thankee!"], "tyty": ["Gramercy, gramercy!"], "thx": ["Gramercy!"],
@@ -78,6 +78,11 @@ var OLDE_WHOLE_MORE = {
   "gg ty": ["Good game. Gramercy"], "xd": ["Ha!"], "xdd": ["Ha ha!"], ":)": [":)"], ":(": ["Alas :("]
 };
 for (var olde_k in OLDE_WHOLE_MORE) if (!OLDE_WHOLE[olde_k]) OLDE_WHOLE[olde_k] = OLDE_WHOLE_MORE[olde_k];
+
+// reactions: these stay long wherever they appear (it is funnier that way)
+var OLDE_REACTIONS = ["lol", "lmao", "lmfao", "rofl", "kek", "xd", "lul", "lel", "lolol", "lmaoo", "haha", "hahaha",
+  "omg", "omfg", "wtf", "wth", "smh", "fml", "ffs", "pog", "poggers", "pogchamp", "rekt", "oof", "rip", "bruh", "istg",
+  "ikr", "jk", "ugh", "wow", "ez", "gg", "ripperino", "unlucky", "unlucko", "cringe", "based", "stfu", "gtfo", "idgaf"];
 
 // phrases (lowercase, whole words) swapped anywhere in a message; longest first
 var OLDE_PHRASES = [
@@ -243,6 +248,14 @@ function oldeText(text, random, extras) {
     });
   });
   out = out.replace(/(^\s*|[.!?,]\s+|\b(?:bc|cuz|coz|cos|because|if|when|and|but|so|that|until|unless|while)\s+)(you|u)(?=\s)/gi, function (m, pre, w) { return pre + "\u0001" + oldeCase("thou", w) + "\u0002"; });
+  // reactions (lol, lmao, wtf...) never shrink: inside a longer message they become their whole sentence, set off by commas
+  outside(function (t) {
+    return t.replace(/(^|[^\w'])([A-Za-z]+)(?=$|[^\w'])/g, function (m, pre, w) {
+      if (OLDE_REACTIONS.indexOf(w.toLowerCase()) < 0 || !OLDE_WHOLE[w.toLowerCase()]) return m;
+      var said = oldePick(OLDE_WHOLE[w.toLowerCase()], random);
+      return pre + "\u0001\u0003" + said + "\u0003\u0002";
+    });
+  });
   // words, outside the marked spans
   out = out.split(/(\u0001[^\u0002]*\u0002)/).map(function (part) {
     if (part[0] === "\u0001") return part.slice(1, -1);
@@ -251,6 +264,18 @@ function oldeText(text, random, extras) {
       return list ? oldeCase(oldePick(list, random), word) : word;
     });
   }).join("");
+  // punctuate the reactions: first -> its own sentence ("What sorcery is this?! Was that..."), last -> a closing
+  // sentence ("...so hard. Mine hindquarters..."), in between -> set off by commas in lower case
+  out = out.replace(/\s*\u0003([^\u0003]*)\u0003\s*/g, function (m, said, at, all) {
+    var start = !all.slice(0, at).trim(), end = !all.slice(at + m.length).trim();
+    var full = /[!?.]$/.test(said) ? said : said + "!", bare = said.replace(/[!?.]+$/, "");
+    if (start && end) return full;
+    if (/\u0003$/.test(all.slice(0, at).trim())) return " " + full + (end ? "" : " \u0004");   // right after another one
+    if (start) return full + " \u0004";
+    if (end) return (/[,.!?]$/.test(all.slice(0, at).trim()) ? " " : ". ") + full;
+    if (!/^I\b/.test(bare)) bare = bare[0].toLowerCase() + bare.slice(1);
+    return (/[,.!?]$/.test(all.slice(0, at).trim()) ? " " : ", ") + bare + ", ";
+  }).replace(/\u0004\s*([a-z])/g, function (m, c) { return c.toUpperCase(); }).replace(/\u0004/g, "").replace(/,\s*([,.!?])/g, "$1").replace(/(\S) {2,}/g, "$1 ");
   if (extras) {
     if (random() < OLDE_PREPEND_CHANCE) {
       var first = Math.max(0, out.search(/[A-Za-z0-9'"]/)), lead = oldePick(OLDE_PREPEND, random);
