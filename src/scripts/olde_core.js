@@ -20,7 +20,7 @@ var OLDE_WHOLE = {
   "wth": ["What devilry is this?"], "bruh": ["Good sir...", "Brother, prithee..."], "bro": ["Brother"],
   "ty": ["Gramercy!", "Many thanks!", "Thankee!"], "tyty": ["Gramercy, gramercy!"], "thx": ["Gramercy!"],
   "tysm": ["A thousand thanks!"], "np": ["'Tis naught", "Think naught of it"], "yw": ["'Twas my pleasure"],
-  "ok": ["Verily", "Very well", "As you wish"], "okay": ["Very well"], "k": ["Aye"], "kk": ["Aye, aye"],
+  "ok": ["Verily", "Very well", "As thou wilt"], "okay": ["Very well"], "k": ["Aye"], "kk": ["Aye, aye"],
   "yes": ["Aye"], "ya": ["Aye"], "yea": ["Yea"], "yeah": ["Aye"], "yep": ["Aye"], "yup": ["Aye"],
   "no": ["Nay"], "nah": ["Nay"], "nope": ["Nay"], "idk": ["I know not"], "idc": ["I care not"],
   "brb": ["I shall return anon"], "afk": ["I must away a moment"], "bb": ["Fare thee well"], "cya": ["Fare thee well"],
@@ -35,6 +35,50 @@ var OLDE_WHOLE = {
   "w": ["A victory!"], "l": ["A defeat most bitter"], "cringe": ["Most unseemly"], "based": ["Most wise"]
 };
 
+// more short forms; a message made only of these (e.g. "idk lol", "gg ez") becomes their sentences in a row
+var OLDE_WHOLE_MORE = {
+  "gg ez": ["Good game. 'Twas but a trifle", "A goodly game, and an easy one"], "gg go next": ["Good game. On to the next joust"],
+  "go next": ["On to the next joust"], "ez clap": ["A trifle, forsooth"], "ggez": ["Good game. 'Twas but a trifle"],
+  "nj": ["Nicely done"], "gw": ["Good work"], "gz": ["Hearty congratulations!"], "gratz": ["Hearty congratulations!"],
+  "grats": ["Hearty congratulations!"], "congrats": ["Hearty congratulations!"], "wb": ["Welcome back, good fellow"],
+  "tyvm": ["A thousand thanks!"], "thnx": ["Gramercy!"], "thnks": ["Gramercy!"], "tx": ["Gramercy!"], "tq": ["Gramercy!"],
+  "nvm": ["Never you mind", "Think no more on't"], "nm": ["Never you mind"], "mb": ["Mine error"], "my b": ["Mine error"], "srry": ["Pray pardon"],
+  "sowwy": ["Pray pardon"], "pls": ["Prithee!"], "plz": ["Prithee!"], "plox": ["Prithee!"], "ples": ["Prithee!"],
+  "idc": ["I care not", "It matters not a whit to me"], "idgaf": ["I care not a fig"], "idk": ["I know not", "Who can say?"],
+  "dunno": ["I know not"], "ikr": ["Verily, I know!"], "ik": ["I know it well"], "imo": ["Methinks"], "imho": ["Methinks, humbly"],
+  "tbh": ["In truth"], "tbf": ["In all fairness, mark ye"], "ngl": ["In sooth"], "fr": ["In sooth!"], "frfr": ["In sooth, in sooth!"],
+  "ong": ["On mine honour!"], "istg": ["I swear by the gods"], "smh": ["I shake my head in dismay"], "fml": ["Woe is me"],
+  "ffs": ["For pity's sake!"], "stfu": ["Hold thy tongue!"], "gtfo": ["Begone!"], "jk": ["I jest!"], "jkjk": ["I jest, I jest!"],
+  "irl": ["In the waking world"], "afaik": ["As far as I wot"], "iirc": ["If memory serve"], "btw": ["Ere I forget"],
+  "fyi": ["Hark"], "tho": ["Howbeit"], "ofc": ["Assuredly", "Most assuredly"], "ily": ["I love thee"], "ilu": ["I love thee"],
+  "gm": ["Good morrow!"], "hbu": ["And thou?"], "wbu": ["And thou?"], "wyd": ["What dost thou?"], "wdym": ["What meanest thou?"],
+  "wym": ["What meanest thou?"], "ty all": ["Many thanks to ye all"], "ty guys": ["Many thanks, good gentles"],
+  "lul": ["Ha!"], "lel": ["Ha!"], "lolol": ["Ha ha ha!"], "lmaoo": ["I laugh mine hindquarters off"], "hahaha": ["Ha ha ha!"],
+  "omfg": ["By all the gods!"], "omg lol": ["By the gods! Ha!"], "pog": ["Huzzah!"], "poggers": ["Huzzah, huzzah!"],
+  "pogchamp": ["Huzzah!"], "rekt": ["Laid low!"], "get rekt": ["Be thou laid low!"], "ks": ["Thou hast stolen my kill!"],
+  "kill steal": ["Thou hast stolen my kill!"], "inc": ["They come!"], "incoming": ["They come!"], "mia": ["A foe hath vanished!"],
+  "ss": ["A foe hath vanished!"], "b": ["Fall back!"], "back": ["Fall back!"], "bk": ["Fall back!"], "retreat": ["Fall back!"],
+  "def": ["Stand fast and guard!"], "defend": ["Stand fast and guard!"], "help": ["Aid me!"], "halp": ["Aid me!"], "heal": ["Mend me, healer!"],
+  "heal pls": ["Mend me, I pray thee!"], "push": ["Advance!"], "go": ["Onward!"], "go go": ["Onward, onward!"],
+  "gogo": ["Onward, onward!"], "gogogo": ["Onward, onward, onward!"], "wait": ["Tarry!"], "w8": ["Tarry!"], "stop": ["Halt!"],
+  "omw": ["I come!"], "otw": ["I come!"], "coming": ["I come!"], "here": ["Hither!"], "1v1": ["Single combat!"],
+  "1v1 me": ["Face me in single combat!"], "diff": ["Outmatched, sirrah"], "gap": ["Outmatched, sirrah"], "cope": ["Console thyself"],
+  "seethe": ["Fume, then"], "mald": ["Fume, then"], "throw": ["We squander it!"], "throwing": ["We squander it!"],
+  "int": ["Thou throwest thy life away!"], "inting": ["Thou throwest thy life away!"], "smurf": ["A knight in a squire's garb!"],
+  "carry": ["Bear us to glory!"], "ff15": ["Let us yield, I beg thee"], "surrender": ["Let us yield"], "end": ["Make an end of it!"],
+  "gl all": ["Fortune favour ye all"], "glhf all": ["Fortune favour ye all, and make merry"], "hf all": ["Make merry, all"],
+  "yo": ["Hail!"], "hiya": ["Hail!"], "heya": ["Hail!"], "sup": ["What news?"], "wassup": ["What news?"],
+  "ok ok": ["Very well, very well"], "okok": ["Very well, very well"], "okey": ["Very well"], "oki": ["Very well"],
+  "ye": ["Aye"], "yh": ["Aye"], "yee": ["Aye"], "yesss": ["Aye!"], "yas": ["Aye!"], "ya ya": ["Aye, aye"], "naw": ["Nay"],
+  "nop": ["Nay"], "ofc not": ["Assuredly not"], "sure": ["As thou wilt"], "bet": ["'Tis agreed!"], "true": ["'Tis true, verily"],
+  "facts": ["'Tis truth"], "real": ["'Tis truth"], "same": ["Even so"], "mood": ["Even so"], "huh": ["How now?"],
+  "wat": ["Prithee, what?"], "what": ["Prithee, what?"], "hm": ["Hmm, I ponder"], "hmm": ["Hmm, I ponder it"], "rip me": ["Alas, poor me"],
+  "ripperino": ["Alas!"], "unlucky": ["Ill fortune!"], "unlucko": ["Ill fortune!"], "gj all": ["Well done, all"],
+  "wp all": ["Well fought, all"], "gg all": ["Good game, all"], "ggs all": ["Good games, all"], "ty gg": ["Gramercy. Good game"],
+  "gg ty": ["Good game. Gramercy"], "xd": ["Ha!"], "xdd": ["Ha ha!"], ":)": [":)"], ":(": ["Alas :("]
+};
+for (var olde_k in OLDE_WHOLE_MORE) if (!OLDE_WHOLE[olde_k]) OLDE_WHOLE[olde_k] = OLDE_WHOLE_MORE[olde_k];
+
 // phrases (lowercase, whole words) swapped anywhere in a message; longest first
 var OLDE_PHRASES = [
   ["thank you", ["many thanks to thee", "gramercy", "thankee kindly"]], ["thanks", ["gramercy", "many thanks"]],
@@ -43,7 +87,7 @@ var OLDE_PHRASES = [
   ["whats up", ["what news"]], ["oh my god", ["by the gods"]], ["oh my gosh", ["by my troth"]],
   ["i don't know", ["I know not"]], ["i dont know", ["I know not"]], ["i don't care", ["I care not"]],
   ["i dont care", ["I care not"]], ["let's go", ["let us away"]], ["lets go", ["let us away"]],
-  ["let's", ["let us"]], ["lets", ["let us"]], ["come on", ["come now"]], ["over there", ["yonder"]], ["out there", ["yonder"]], ["come here", ["come hither"]], ["get here", ["get thee hither"]], ["over here", ["hither"]], ["u r", ["thou art"]],
+  ["let's", ["let us"]], ["lets", ["let us"]], ["come on", ["come now"]], ["over there", ["yonder"]], ["out there", ["yonder"]], ["come here", ["come hither"]], ["get here", ["get thee hither"]], ["over here", ["hither"]], ["u r", ["thou art"]], ["w/o", ["sans"]], ["w/", ["in company with"]], ["abt to", ["minded to"]], ["about to", ["minded to"]], ["omw", ["making haste thither"]], ["u good", ["art thou well"]], ["r u ok", ["art thou well"]], ["are you ok", ["art thou well"]], ["are u ok", ["art thou well"]], ["you good", ["art thou well"]], ["r u", ["art thou"]], ["are u", ["art thou"]], ["u ok", ["art thou well"]], ["you ok", ["art thou well"]],
   ["right now", ["forthwith"]], ["very good", ["most excellent"]], ["shut up", ["hold thy tongue"]],
   ["be right back", ["shall return anon"]], ["one sec", ["but a moment"]], ["for real", ["in sooth"]],
   ["i think", ["methinks"]], ["kind of", ["somewhat"]], ["kinda", ["somewhat"]], ["a lot", ["a great deal"]], ["a lot of", ["a great many"]],
@@ -60,8 +104,8 @@ var OLDE_PHRASES = [
   ["you need", ["thou needest"]], ["you know", ["thou knowest"]], ["you think", ["thou thinkest"]],
   ["you guys", ["good gentles"]], ["you all", ["ye all"]], ["y'all", ["ye all"]], ["yall", ["ye all"]],
   ["he is", ["he be"]], ["she is", ["she be"]], ["they are", ["they be"]], ["we are", ["we be"]],
-  ["going to", ["off to"]], ["gonna", ["shall"]], ["wanna", ["wish to"]], ["gotta", ["must"]],
-  ["no way", ["by no means"]], ["for sure", ["most assuredly"]], ["of course", ["but of course"]]
+  ["going to", ["off to"]], ["gonna", ["shall"]], ["wanna", ["would fain"]], ["gotta", ["must"]],
+  ["no way", ["by no means"]], ["for sure", ["most assuredly"]], ["of course", ["assuredly"]]
 ];
 
 // single words (lowercase) -> choices. Deadlock and gamer words first, then plain old English.
@@ -92,7 +136,19 @@ var OLDE_WORDS = {
   "u": ["thee"], "ur": ["thy"], "r": ["art"], "pls": ["prithee"], "plz": ["prithee"], "please": ["prithee", "I pray thee"],
   "ty": ["gramercy"], "thx": ["gramercy"], "omg": ["by the gods"], "wtf": ["what devilry"], "lol": ["ha"], "lmao": ["ha"],
   "idk": ["I know not"], "btw": ["by thy leave"], "tbh": ["in truth"], "imo": ["methinks"], "ngl": ["in sooth"],
-  "rn": ["forthwith"], "asap": ["with all haste"], "gg": ["goodly game"], "ez": ["a trifle"], "omw": ["I come"],
+  "rn": ["forthwith"], "asap": ["with all haste"], "gg": ["goodly game"], "ez": ["a trifle"], "otw": ["making haste thither"],
+  "i": ["I"], "im": ["I am"], "ive": ["I have"], "ill": ["I shall"], "id": ["I would fain"],
+  "idc": ["I care not"], "nvm": ["never you mind"], "mb": ["mine error"], "jk": ["I jest"], "fr": ["in sooth"], "ofc": ["assuredly"],
+  "afaik": ["as far as I wot"], "iirc": ["if memory serve"], "smh": ["alas"], "ffs": ["for pity's sake"], "istg": ["I swear by the gods"],
+  "irl": ["in the waking world"], "fyi": ["hark"], "tho": ["howbeit"], "bc": ["for"], "cuz": ["for"], "coz": ["for"], "cos": ["for"],
+  "b4": ["ere"], "ppl": ["folk"], "pl": ["prithee"], "ya": ["thee"], "y": ["wherefore"], "abt": ["anent"], 
+  "wo": ["sans"], "tmr": ["on the morrow"], "tmrw": ["on the morrow"], "rly": ["truly"], "srsly": ["in earnest"],
+  "def": ["stand guard"], "ks": ["kill-theft"], "inc": ["foes approach"], "int": ["throw their lives away"], "tp": ["mystic passage"], "hs": ["shot to the noggin"], "aoe": ["area-smiting"],
+  "cc": ["daze"], "cds": ["respites"], "ults": ["great works"], "kd": ["tally of slain and fallen"], "mvp": ["champion of the day"],
+  "1v1": ["single combat"], "2v1": ["two-against-one"], "pvp": ["battle"], "afk": ["away from the field"], "brb": ["back anon"],
+  "nt": ["noble try"], "wp": ["well fought"], "ty": ["gramercy"], "tyvm": ["a thousand thanks"], "ily": ["I love thee"],
+  "gonna": ["shall"], "wanna": ["would fain"], "gotta": ["must"], "lemme": ["suffer me to"], "gimme": ["give unto me"], "dunno": ["know not"],
+  "rekt": ["laid low"], "pog": ["huzzah"], "throw": ["squander"], "throwing": ["squandering"], "inting": ["throwing life away"],
   "dude": ["good sir"], "guys": ["gentles"], "bro": ["brother"], "bruh": ["brother"], "man": ["sirrah"],
   // plain old English
   "you": ["thee"], "your": ["thy"], "yours": ["thine"], "yourself": ["thyself"], 
@@ -100,14 +156,14 @@ var OLDE_WORDS = {
   "yep": ["aye"], "no": ["nay"], "nah": ["nay"], "nope": ["nay"], "okay": ["very well"], "ok": ["very well"],
   "hello": ["well met"], "hi": ["hail"], "hey": ["hark"], "bye": ["farewell"], "goodbye": ["fare thee well"],
   "friend": ["good fellow"], "friends": ["fellows"], "guy": ["fellow"], "girl": ["maiden"], "boy": ["lad"],
-  "maybe": ["perchance"], "perhaps": ["perchance"], "really": ["truly"], "very": ["most"],
+  "maybe": ["perchance"], "perhaps": ["perchance"], "really": ["truly", "verily"], "very": ["most"],
   "why": ["wherefore"], "before": ["ere"], "soon": ["anon"],
   "later": ["anon"], "now": ["forthwith"], "often": ["oft"], "nothing": ["naught"], "something": ["somewhat"],
   "think": ["reckon"], "said": ["quoth"], "says": ["saith"], "listen": ["hark"],
   "look": ["behold"], "help": ["aid"], "stupid": ["dull-witted"], "idiot": ["knave"], "idiots": ["knaves"],
   "dumb": ["witless"], "bad": ["foul"], "good": ["goodly"], "great": ["grand"], "cool": ["splendid"], "awesome": ["wondrous"],
   "amazing": ["wondrous"], "crazy": ["mad"], "money": ["coin"], "food": ["victuals"], "drink": ["mead"],
-  "sorry": ["pardon"], "kid": ["whelp"], "kids": ["whelps"], "mom": ["mother"], "boss": ["liege"], "fast": ["swift"],
+  "sorry": ["pardon"], "kid": ["whelp"], "kids": ["whelps"], "mom": ["mine mother"], "boss": ["liege"], "fast": ["swift"],
   "quick": ["swift"], "quickly": ["swiftly"], "run": ["flee"], "running": ["fleeing"], 
   "come": ["come hither"], "wait": ["tarry"], "stop": ["halt"], "again": ["once more"], "against": ["'gainst"],
   "between": ["betwixt"], "among": ["amongst"], "until": ["'til"], "over": ["o'er"], "never": ["ne'er"], "ever": ["e'er"],
@@ -141,6 +197,27 @@ var OLDE_PHRASE_RES = OLDE_PHRASES.slice().sort(function (a, b) { return b[0].le
   return [new RegExp("(^|[^\\w'])(" + p[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?=$|[^\\w'])", "gi"), p[1]];
 });
 
+// a message made only of short forms ("idk lol", "gg ez wp", "ty!!"): each becomes its sentence, longest match first
+function oldeShortForms(text, random) {
+  var words = text.split(/\s+/), out = [], i = 0;
+  var key = function (w) { return w.toLowerCase().replace(/[!.?,]+$/, ""); };
+  while (i < words.length) {
+    var hit = 0;
+    for (var n = Math.min(3, words.length - i); n >= 1 && !hit; n--) {
+      var k = words.slice(i, i + n).map(key).join(" ");
+      if (OLDE_WHOLE[k]) { out.push(oldePick(OLDE_WHOLE[k], random)); hit = n; }
+    }
+    if (!hit) return null;
+    i += hit;
+  }
+  if (out.length < 2) return null;   // a single one is handled by the caller (keeps the typed "!!!")
+  var joined = out.map(function (s, j) { return j < out.length - 1 && !/[!?.]$/.test(s) ? s + "." : s; }).join(" ");
+  var tail = text.match(/[!?]+$/);
+  if (tail && !/[!?.]$/.test(joined)) joined += tail[0];
+  if (/[A-Z].*[A-Z]/.test(text) && text === text.toUpperCase()) joined = joined.toUpperCase();
+  return joined;
+}
+
 // translate plain text (no markup)
 function oldeText(text, random, extras) {
   var trimmed = text.trim();
@@ -148,6 +225,8 @@ function oldeText(text, random, extras) {
   // a message that is only a slang word or two
   var bare = trimmed.toLowerCase().replace(/[!.?]+$/, "");
   var tail = trimmed.slice(bare.length);
+  var seq = oldeShortForms(trimmed, random);
+  if (seq) return seq;
   if (OLDE_WHOLE[bare] || OLDE_WHOLE[trimmed.toLowerCase()]) {
     var whole = OLDE_WHOLE[bare] ? oldePick(OLDE_WHOLE[bare], random) + (/[!?.]$/.test(OLDE_WHOLE[bare][0]) ? "" : tail)
       : oldePick(OLDE_WHOLE[trimmed.toLowerCase()], random);
@@ -163,7 +242,7 @@ function oldeText(text, random, extras) {
       return t.replace(p[0], function (m, pre, word) { return pre + "\u0001" + oldeCase(oldePick(p[1], random), word) + "\u0002"; });
     });
   });
-  out = out.replace(/(^\s*|[.!?]\s+)(you)(?=\s)/gi, function (m, pre, w) { return pre + "\u0001" + oldeCase("thou", w) + "\u0002"; });
+  out = out.replace(/(^\s*|[.!?,]\s+|\b(?:bc|cuz|coz|cos|because|if|when|and|but|so|that|until|unless|while)\s+)(you|u)(?=\s)/gi, function (m, pre, w) { return pre + "\u0001" + oldeCase("thou", w) + "\u0002"; });
   // words, outside the marked spans
   out = out.split(/(\u0001[^\u0002]*\u0002)/).map(function (part) {
     if (part[0] === "\u0001") return part.slice(1, -1);

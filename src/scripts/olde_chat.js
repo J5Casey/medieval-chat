@@ -1,6 +1,7 @@
 // Ye Olde Chat: the panel side. Loaded by our copies of chat.xml (the chat box) and citadel_hud_top_bar_chat.xml
 // (the speech bubbles over the top bar). Every 0.15 s it rewrites the newest chat lines and pings on screen.
-// HERALD (set by build.sh): also rewrite what you type before it is sent, so everyone sees it.
+// HERALD (set by build.sh): also rewrite what you type before it is sent, so everyone sees it. Start a message
+// with "\" to send it as typed.
 // The hooks follow the uwuify mod (gamebanana.com/mods/756694): which labels hold the text, and sending through
 // the CitadelChatInputSubmitted event from chat.xml's oninputsubmit (a panel event set from JS is ignored).
 (function () {
@@ -48,7 +49,11 @@
         if (t - last < 100) return;   // enter can fire twice
         last = t;
         var typed = input.text || "";
-        if (typed.trim() && typed[0] !== "/") {   // leave /commands alone
+        if (/^\s*\\/.test(typed)) {   // "\" first: send the rest exactly as typed (escape, like in code)
+          typed = typed.replace(/^\s*\\/, "");
+          remember(typed);   // and don't rewrite it on our own screen either
+          input.text = typed;
+        } else if (typed.trim() && typed[0] !== "/") {   // leave /commands alone
           var olde = oldeify(typed, true).slice(0, MAX_CHARS);
           remember(olde);
           input.text = olde;
