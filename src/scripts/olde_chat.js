@@ -1,7 +1,8 @@
 // Ye Olde Chat: the panel side. Loaded by our copies of chat.xml (the chat box) and citadel_hud_top_bar_chat.xml
 // (the speech bubbles over the top bar). Every 0.15 s it rewrites the newest chat lines and pings on screen.
 // HERALD (set by build.sh): also rewrite what you type before it is sent, so everyone sees it. Start a message
-// with "\" to send it as typed.
+// with "\" to send it as typed. Typing "/yeolde" turns the whole mod off (chat shows as written again) and on
+// again; the switch lives on the top UI panel, so it lasts until the game closes.
 // The hooks follow the uwuify mod (gamebanana.com/mods/756694): which labels hold the text, and sending through
 // the CitadelChatInputSubmitted event from chat.xml's oninputsubmit (a panel event set from JS is ignored).
 (function () {
@@ -19,11 +20,21 @@
   function sent() { try { return JSON.parse(root.GetAttributeString(A_SENT, "[]")); } catch (e) { return []; } }
   function remember(t) { var s = sent(); s.push(t); if (s.length > MAX_SENT) s.shift(); root.SetAttributeString(A_SENT, JSON.stringify(s)); }
 
+  function isOn() { return root.GetAttributeString("olde_off", "") !== "1"; }
+  function toast(text) {   // a short note over the chat box, gone in 2 seconds
+    for (var c of root.Children()) if (c && c.IsValid() && String(c.id).indexOf("OldeToast") === 0) c.DeleteAsync(0);
+    var l = $.CreatePanel("Label", root, "OldeToast" + Date.now(), { text: text, hittest: "false" });
+    Object.assign(l.style, { horizontalAlign: "left", verticalAlign: "bottom", margin: "0px 0px 330px 24px", fontSize: "22px",
+      fontWeight: "bold", color: "#e8d9a8", textShadow: "0px 0px 4px 3.0 #000000", zIndex: "120" });
+    $.Schedule(2, function () { if (l.IsValid()) l.DeleteAsync(0); });
+  }
+
   function rewrite(label, ping) {
     if (!alive(label)) return;
     var now = label.text;
     if (!now || now.indexOf("{") !== -1) return;   // empty, or a {s:...} the game has not filled in yet
     var src = label.GetAttributeString(A_SRC, ""), out = label.GetAttributeString(A_OUT, "");
+    if (!isOn()) { if (src && now === out && out !== src) label.text = src; return; }   // off: put the original back
     if (!src && sent().some(function (t) { return bare(t) === bare(now); })) {   // our own words, already olde
       label.SetAttributeString(A_SRC, now); label.SetAttributeString(A_OUT, now); return;
     }
@@ -38,9 +49,10 @@
     label.text = out;
   }
 
-  // sending (herald only): chat.xml's enter key calls OldeChatSubmit(); anything wrong and it sends as typed
+  // sending: chat.xml's enter key calls OldeChatSubmit(); if anything goes wrong it sends as typed.
+  // "/yeolde" switches the mod off/on (never sent); "\" first sends the rest as typed; herald rewrites the rest.
   var input = ctx.FindChildTraverse("ChatInput");
-  if (HERALD && input) {
+  if (input) {
     var last = 0;
     var g = typeof globalThis !== "undefined" ? globalThis : Function("return this")();
     g.OldeChatSubmit = function () {
@@ -49,11 +61,16 @@
         if (t - last < 100) return;   // enter can fire twice
         last = t;
         var typed = input.text || "";
-        if (/^\s*\\/.test(typed)) {   // "\" first: send the rest exactly as typed (escape, like in code)
+        if (/^\s*\/yeolde\s*$/i.test(typed)) {
+          var on = !isOn();
+          root.SetAttributeString("olde_off", on ? "" : "1");
+          toast(on ? "Ye Olde Chat: on. Hark!" : "Ye Olde Chat: off");
+          input.text = "";   // an empty submit sends nothing and closes the chat box
+        } else if (/^\s*\\/.test(typed)) {   // escape, like in code
           typed = typed.replace(/^\s*\\/, "");
           remember(typed);   // and don't rewrite it on our own screen either
           input.text = typed;
-        } else if (typed.trim() && typed[0] !== "/") {   // leave /commands alone
+        } else if (HERALD && isOn() && typed.trim() && typed[0] !== "/") {   // leave /commands alone
           var olde = oldeify(typed, true).slice(0, MAX_CHARS);
           remember(olde);
           input.text = olde;
