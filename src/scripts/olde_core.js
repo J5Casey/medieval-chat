@@ -1,4 +1,4 @@
-// Ye Olde Chat: the translator. Plain functions, no panels, so test/olde.test.mjs can run it in node.
+// Medieval Chat: the translator. Plain functions, no panels, so test/olde.test.mjs can run it in node.
 // Same idea as TF2's medieval auto-RP: whole gamer phrases get swapped, then single words (some depending on the
 // word before or after), then a chance of an interjection in front and a flourish at the end.
 // Random choices are seeded from the message, so the same message always comes out the same.

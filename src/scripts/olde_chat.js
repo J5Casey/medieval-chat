@@ -1,8 +1,8 @@
-// Ye Olde Chat: the panel side. Loaded by our copies of chat.xml (the chat box) and citadel_hud_top_bar_chat.xml
+// Medieval Chat: the panel side. Loaded by our copies of chat.xml (the chat box) and citadel_hud_top_bar_chat.xml
 // (the speech bubbles over the top bar). Every 0.15 s it rewrites the newest chat lines and pings on screen, and
 // chat.xml's enter key goes through OldeChatSubmit() so what you send can be rewritten too.
-// "/yeolde" cycles the mode: all (screen + what you send) -> screen (only what you see) -> send (only what you send)
-// -> off. "/yeolde all|screen|send|off" picks one. Starts off each game launch; kept on the top UI panel until the game closes.
+// "/medieval" cycles the mode: all (screen + what you send) -> screen (only what you see) -> send (only what you send)
+// -> off. "/medieval all|screen|send|off" picks one. Starts off each game launch; kept on the top UI panel until the game closes.
 // Start a message with "\" to send it exactly as typed.
 // The hooks follow the uwuify mod (gamebanana.com/mods/756694): which labels hold the text, and sending through
 // the CitadelChatInputSubmitted event from chat.xml's oninputsubmit (a panel event set from JS is ignored).
@@ -64,12 +64,12 @@
         if (t - last < 100) return;   // enter can fire twice
         last = t;
         var typed = input.text || "";
-        var cmd = /^\s*\/yeolde(?:\s+(\w+))?\s*$/i.exec(typed);
+        var cmd = /^\s*\/medieval(?:\s+(\w+))?\s*$/i.exec(typed);
         if (cmd) {   // never sent
           var want = (cmd[1] || "").toLowerCase(), next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
           var m = MODES.indexOf(want) >= 0 ? want : want === "on" ? "all" : next;
           root.SetAttributeString("olde_mode", m);
-          toast("Ye Olde Chat: " + SAY[m] + (m === "off" ? "" : ". Hark!"));
+          toast("Medieval Chat: " + SAY[m] + (m === "off" ? "" : ". Hark!"));
           input.text = "";   // an empty submit sends nothing and closes the chat box
         } else if (/^\s*\\/.test(typed)) {   // escape, like in code
           typed = typed.replace(/^\s*\\/, "");

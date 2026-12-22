@@ -1,9 +1,9 @@
 #!/bin/bash
-# Ye Olde Chat -> build/ye-olde-chat/pak01_dir.vpk (one mod; "/yeolde" in chat picks all / screen / send / off).
+# Medieval Chat -> build/medieval-chat/pak01_dir.vpk (one mod; "/medieval" in chat picks all / screen / send / off).
 # The layouts are Valve's chat.xml and citadel_hud_top_bar_chat.xml plus our <scripts> include and
 # chat.xml's oninputsubmit: recheck them against the game's copies after Deadlock patches (dl extract + diff).
 set -e; cd "$(dirname "$0")"
-DL=../../tools/dl; OUT=../../build/ye-olde-chat
+DL=../../tools/dl; OUT=../../build/medieval-chat
 INC='	<scripts>\n		<include src="s2r://panorama/scripts/olde_chat.vjs_c" />\n	</scripts>'
 node test/olde.test.mjs > /dev/null
 W=work; rm -rf $W; mkdir -p $W/src/panorama/{layout,scripts}
